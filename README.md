@@ -1,12 +1,7 @@
 
 # Introduction
-Many professionals and newcomers find it challenging to grasp how message encoding works, the reasons behind character limits, and the effects these have on SMS delivery. By breaking down these topics in straightforward language, I aim to help developers, testers, and product or marketing managers gain a clear understanding of SMS. 
-
-# Why the complexity ?
-it all comes down to SMS packet size (please refer to http://www.3gpp.org/ftp/Specs/html-info/23040.htm for extra details)
-
-The segmenting logic for GSM-7 and UCS-2 encoding follows these standards
-
+To support the industry shift from SMS to RCS for Business, carriers have introduced billing models that map certain RCS messages to an SMS-equivalent category. In this model, an RCS for Business message containing up to 160 UTF‑8 bytes is classified as a Basic Message.
+When building a Basic Message request, note that the limit is byte-based, not character-based. Standard ASCII characters typically consume 1 byte each, while emojis and many non‑Latin characters can consume 2–4 bytes (or more) per character—reducing how many visible characters fit within the 160‑byte limit.
 
 ## License 
 See License.md
