@@ -18,6 +18,10 @@ h1 {
     padding: 0 16px;
 }
 
+.subtitle a {
+    color: #0263E0;
+}
+
 #calculator-header {
     background-color: #211c1c;
     padding: 15px;
@@ -69,16 +73,6 @@ h1 {
     background-color: #211c1c;
     color: white;
     margin-bottom: 0;
-}
-
-#information-box > .within-limit {
-    color: #4ade80;
-    font-weight: bold;
-}
-
-#information-box > .over-limit {
-    color: #f87171;
-    font-weight: bold;
 }
 
 #viewers {
@@ -139,23 +133,42 @@ h1 {
     width: 6ch;
 }
 
-/*******************************/
-/* RCS Within/Over Limit Colors */
-/*******************************/
-.block.within-limit {
-    background-color: #D1FAE0;
+/********************************/
+/* RCS Segment Color Palette    */
+/********************************/
+.segment-type-0 {
+    background-color: #CCE4FF;
 }
-.block.within-limit.selected {
-    background-color: #14B053;
-    color: white;
+.segment-type-0.selected {
+    background-color: #0263E0;
 }
 
-.block.over-limit {
-    background-color: #FFE4E4;
+.segment-type-1 {
+    background-color: #D1FAE0;
 }
-.block.over-limit.selected {
-    background-color: #DC2626;
-    color: white;
+.segment-type-1.selected {
+    background-color: #14B053;
+}
+
+.segment-type-2 {
+    background-color: #FDDCC4;
+}
+.segment-type-2.selected {
+    background-color: #F47C22;
+}
+
+.segment-type-3 {
+    background-color: #FFF1B3;
+}
+.segment-type-3.selected {
+    background-color: #E8B407;
+}
+
+.segment-type-4 {
+   background-color: #E7DCFA;
+}
+.segment-type-4.selected {
+    background-color: #6D2ED1;
 }
 
 .recently-changed {

@@ -1,13 +1,14 @@
 class BytesViewer {
-    constructor(node) {
+    constructor(node, segmentTypesCount) {
         this.node = node;
+        this.segmentTypesCount = segmentTypesCount;
         this.blockMap = new Map();
         this.selectedBlocks = [];
     }
 
-    createByteBlock(byte, mapKey, withinLimit) {
+    createByteBlock(byte, mapKey, segmentType) {
         let block = document.createElement('div');
-        block.setAttribute('class', `block ${withinLimit ? 'within-limit' : 'over-limit'}`);
+        block.setAttribute('class', `block ${segmentType}`);
         block.setAttribute('data-key', mapKey);
         this.blockMap.get(mapKey).push(block);
 
@@ -24,9 +25,10 @@ class BytesViewer {
 
         for (const encodedChar of rcsMessage.encodedChars) {
             const mapKey = `char-${encodedChar.index}`;
+            const segmentType = `segment-type-${encodedChar.segmentIndex % this.segmentTypesCount}`;
             this.blockMap.set(mapKey, []);
             for (const byte of encodedChar.bytes) {
-                newViewer.appendChild(this.createByteBlock(byte, mapKey, encodedChar.withinLimit));
+                newViewer.appendChild(this.createByteBlock(byte, mapKey, segmentType));
             }
         }
 
@@ -55,16 +57,18 @@ class BytesViewer {
 
 
 class CharViewer {
-    constructor(node) {
+    constructor(node, segmentTypesCount) {
         this.node = node;
+        this.segmentTypesCount = segmentTypesCount;
         this.blockMap = new Map();
         this.selectedBlock = null;
     }
 
     createCharBlock(encodedChar) {
         const mapKey = `char-${encodedChar.index}`;
+        const segmentType = `segment-type-${encodedChar.segmentIndex % this.segmentTypesCount}`;
         let block = document.createElement('div');
-        block.setAttribute('class', `block ${encodedChar.withinLimit ? 'within-limit' : 'over-limit'}`);
+        block.setAttribute('class', `block ${segmentType}`);
         block.setAttribute('data-key', mapKey);
         this.blockMap.set(mapKey, block);
 
